@@ -19,8 +19,7 @@ export function BrowseView() {
 
   const query = useMemo(() => {
     const params = new URLSearchParams();
-    if (searchParams.get('search')) params.set('search', searchParams.get('search')!);
-    selectedGenres.forEach(g => params.append('genre', g));
+    if (searchParams.get('search')) params.set('search', searchParams.get('search')!);\n    selectedGenres.forEach(g => params.append('genre', g));
     if (sort) params.set('sort', sort);
     params.set('limit', '60');
     return params.toString();
@@ -60,58 +59,53 @@ export function BrowseView() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'var(--gl-bg-base)', padding: '40px 24px 80px' }}>
-      <div style={{ maxWidth: 1200, margin: '0 auto' }}>
+    <div style={{ minHeight: '100vh', background: 'var(--gl-bg-base)', padding: '32px 16px 80px', boxSizing: 'border-box', overflowX: 'hidden' }}>
+      <div style={{ maxWidth: 1200, margin: '0 auto', width: '100%', boxSizing: 'border-box' }}>
         <div style={{ marginBottom: 32 }}>
           <h1 style={{ margin: '0 0 10px', fontFamily: 'Space Grotesk, sans-serif', fontSize: '2.4rem', color: '#F0F0F5' }}>Browse Games</h1>
           <p style={{ margin: 0, color: '#8888A0' }}>Search, filter, and sort the GameLixt catalog.</p>
         </div>
-        <div style={{ display: 'grid', gridTemplateColumns: '260px 1fr', gap: 32, alignItems: 'start' }}>
-          <aside style={{ position: 'sticky', top: 88, background: 'var(--gl-bg-surface)', border: '1px solid var(--gl-border)', borderRadius: 16, padding: 24, boxShadow: '0 4px 20px rgba(0,0,0,0.1)' }}>
+        <div className="grid grid-cols-1 md:grid-cols-[260px_1fr] gap-6 md:gap-8 items-start w-full">
+          <aside className="w-full md:sticky md:top-24" style={{ background: 'var(--gl-bg-surface)', border: '1px solid var(--gl-border)', borderRadius: 16, padding: 20, boxShadow: '0 4px 20px rgba(0,0,0,0.1)', boxSizing: 'border-box' }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 20, color: '#F0F0F5', fontWeight: 700, fontSize: '1.1rem' }}>
               <Filter size={18} /> Filters
             </div>
             
             <form onSubmit={(e) => { e.preventDefault(); updateParam('search', search); }} style={{ display: 'flex', marginBottom: 24 }}>
+              <label htmlFor="browse-search-input" className="sr-only">Search games</label>
               <input 
+                id="browse-search-input"
                 suppressHydrationWarning
                 value={search} 
                 onChange={(e) => setSearch(e.target.value)} 
                 placeholder="Search games..." 
+                aria-label="Search games"
                 style={{ flex: 1, minWidth: 0, background: 'rgba(255,255,255,0.04)', border: '1px solid var(--gl-border)', borderRadius: '8px 0 0 8px', color: '#F0F0F5', padding: '10px 14px', outline: 'none', fontSize: '0.9rem' }} 
               />
-              <button suppressHydrationWarning type="submit" style={{ width: 44, border: 'none', background: 'linear-gradient(135deg, #6C63FF, #3B82F6)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', borderRadius: '0 8px 8px 0' }}>
+              <button suppressHydrationWarning type="submit" aria-label="Search games" style={{ width: 44, border: 'none', background: 'linear-gradient(135deg, #6C63FF, #3B82F6)', color: '#fff', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', cursor: 'pointer', borderRadius: '0 8px 8px 0' }}>
                 <Search size={16} />
               </button>
             </form>
 
-            <label style={labelStyle}>Sort By</label>
+            <label htmlFor="sort-games-select" style={labelStyle}>Sort By</label>
             <div style={{ position: 'relative', marginBottom: 24 }}>
-              <select suppressHydrationWarning value={sort} onChange={(e) => updateParam('sort', e.target.value)} style={{ ...selectStyle, appearance: 'none', cursor: 'pointer' }}>
-                <option value="rating" style={{ color: '#F0F0F5', background: '#1A1A24' }}>Top Rated</option>
-                <option value="release_date" style={{ color: '#F0F0F5', background: '#1A1A24' }}>Release Date</option>
-                <option value="title" style={{ color: '#F0F0F5', background: '#1A1A24' }}>Title</option>
+              <select id="sort-games-select" suppressHydrationWarning aria-label="Sort games by" value={sort} onChange={(e) => updateParam('sort', e.target.value)} style={{ ...selectStyle, appearance: 'none', cursor: 'pointer' }}>
+                <option value=\"rating\" style={{ color: '#F0F0F5', background: '#1A1A24' }}>Top Rated</option>
+                <option value=\"release_date\" style={{ color: '#F0F0F5', background: '#1A1A24' }}>Release Date</option>
+                <option value=\"title\" style={{ color: '#F0F0F5', background: '#1A1A24' }}>Title</option>
               </select>
               <div style={{ position: 'absolute', right: 12, top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#8888A0', display: 'flex' }}>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+                <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"2\" strokeLinecap=\"round\" strokeLinejoin=\"round\"><polyline points=\"6 9 12 15 18 9\"></polyline></svg>
               </div>
             </div>
 
             <label style={labelStyle}>Genres</label>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10 }}>
-              {ALL_GENRES.map((g) => (
-                <GenrePill 
-                  key={g} 
-                  genre={g} 
-                  selected={selectedGenres.includes(g)} 
-                  onClick={() => toggleGenre(g)} 
-                />
-              ))}
-            </div>
+              {ALL_GENRES.map((g) => (\n                <GenrePill \n                  key={g} \n                  genre={g} \n                  selected={selectedGenres.includes(g)} \n                  onClick={() => toggleGenre(g)} \n                />\n              ))}\n            </div>
           </aside>
           
-          <main>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: 20 }}>
+          <main className="min-w-0 w-full">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: 16, width: '100%', boxSizing: 'border-box' }}>
               {games.map((game) => <GameCard key={game.id} game={game} />)}
             </div>
             {isLoading ? (
